@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Índice de códigos - Clase 7</title>
+    <style>
+      :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;line-height:1.4}
+      body{max-width:900px;margin:28px auto;padding:0 18px;color:#111}
+      h1{font-size:1.5rem;margin-bottom:0.25rem}
+      p.lead{color:#444;margin-top:0;margin-bottom:1rem}
+      input[type=text]{width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;margin-bottom:12px}
+      ul.list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+      li.item{background:#fcfcfc;border:1px solid #eee;padding:10px;border-radius:8px}
+      li.item a{display:block;font-weight:600;color:#0066cc;text-decoration:none;margin-bottom:6px}
+      li.item small{color:#666;display:block}
+      .group{margin-top:18px}
+      footer{margin-top:24px;color:#666;font-size:0.9rem}
+      .note{font-size:0.9rem;color:#333}
+    </style>
+  </head>
+  <body>
+    <h1>Índice de códigos — Clase 7</h1>
+    <p class="lead">Haz clic en un enlace para abrir la página o el archivo. Usa el buscador para filtrar por nombre.</p>
+
+    <input id="filter" type="text" placeholder="Buscar por nombre (p. ej. sopa, split, wordle)..." aria-label="Buscar archivos" />
+
+    <div class="group">
+      <h2 style="font-size:1rem;margin:0 0 8px 0">Páginas HTML</h2>
+      <ul id="htmlList" class="list">
+        <li class="item"><a href="buscador.html">buscador.html</a><small>Ejemplo de buscador</small></li>
+        <li class="item"><a href="buscar.html">buscar.html</a><small>Formulario/ejemplo de búsqueda</small></li>
+        <li class="item"><a href="concatenar.html">concatenar.html</a><small>Ejemplo concatenar</small></li>
+        <li class="item"><a href="formulario.html">formulario.html</a><small>Ejemplo de formulario</small></li>
+        <li class="item"><a href="length.html">length.html</a><small>Ejemplo uso de length</small></li>
+        <li class="item"><a href="sopa.html">sopa.html</a><small>Sopa de letras (interfaz)</small></li>
+        <li class="item"><a href="split.html">split.html</a><small>Ejemplo split</small></li>
+        <li class="item"><a href="wordle.html">wordle.html</a><small>Juego tipo Wordle</small></li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <h2 style="font-size:1rem;margin:12px 0 8px 0">Scripts & estilos</h2>
+      <ul id="assetsList" class="list">
+        <li class="item"><a href="sopa.script.js">sopa.script.js</a><small>Script para la sopa de letras</small></li>
+        <li class="item"><a href="sopa.style.css">sopa.style.css</a><small>Estilos para la sopa</small></li>
+        <li class="item"><a href="split.js">split.js</a><small>Script ejemplo split</small></li>
+        <li class="item"><a href="split.css">split.css</a><small>Estilos para split</small></li>
+        <li class="item"><a href="wordle.script.js">wordle.script.js</a><small>Script del Wordle</small></li>
+        <li class="item"><a href="wordle.styles.css">wordle.styles.css</a><small>Estilos del Wordle</small></li>
+      </ul>
+    </div>
+
+    <footer>
+      <div class="note">Consejo: para ver el código fuente en tu editor o abrir archivos locales, haz doble clic en los enlaces desde el explorador del editor o ábrelos directamente desde VS Code.</div>
+    </footer>
+
+    <script>
+      // Filtrado simple del listado por texto
+      const filterInput = document.getElementById('filter');
+      filterInput.addEventListener('input', ()=>{
+        const q = filterInput.value.trim().toLowerCase();
+        document.querySelectorAll('.list .item').forEach(item=>{
+          const text = (item.textContent || '').toLowerCase();
+          item.style.display = q === '' ? '' : (text.includes(q) ? '' : 'none');
+        });
+      });
+      // Foco rápido en el input cuando se abre la página
+      window.addEventListener('load', ()=> filterInput.focus());
+    </script>
+  </body>
+</html>
